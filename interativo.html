@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interativo | Cafeteria Arábica</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Os mesmos CSS das outras páginas + um pequeno CSS só para as demonstrações -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style-avancado.css" rel="stylesheet">
+    <link href="css/style-interativo.css" rel="stylesheet">
+</head>
+
+<body id="topo">
+
+    <!-- ===================== CABEÇALHO =====================
+         O texto do <p id="saudacao"> é trocado pelo JavaScript
+         de acordo com o horário (Bom dia / Boa tarde / Boa noite). -->
+    <header class="topo">
+        <h1>Cafeteria Arábica Interativo</i></h1>
+        <p id="saudacao">Olá! Seja bem-vindo(a).</p>
+    </header>
+
+    <nav class="menu">
+        <a href="index.html" class="voltar"><i class="bi bi-house"></i> Início</a>
+        <a href="avancado.html" class="voltar"><i class="bi bi-arrow-left"></i> Experiências</a>
+        <a href="#dom">DOM</a>
+        <a href="#texto">Texto</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#classes">Classes</a>
+        <a href="#atributos">Atributos</a>
+        <a href="#estilo">Estilo</a>
+        <a href="#pedido">Criar elementos</a>
+    </nav>
+
+    <main class="conteudo">
+
+        <!-- ===================== 1. O QUE É O DOM ===================== -->
+        <section id="dom" class="secao">
+            <h2>O que é o DOM?</h2>
+            <p>
+                Quando o navegador lê o HTML, ele monta uma <strong>árvore de objetos</strong> chamada
+                <strong>DOM</strong> (<em>Document Object Model</em>). Cada tag vira um "nó" dessa árvore,
+                e o <strong>JavaScript</strong> pode encontrar esses nós e <strong>modificá-los</strong>
+                enquanto a página está aberta — sem recarregar.
+            </p>
+            <pre><code>document
+ └── html
+      ├── head
+      │    └── title
+      └── body
+           ├── header
+           │    ├── h1
+           │    └── p#saudacao
+           ├── nav.menu
+           └── main.conteudo
+                └── section#dom ...
+            </code></pre>
+            <p>O JavaScript é ligado ao HTML com a tag <code>&lt;script&gt;</code>, no final do
+                <code>&lt;body&gt;</code>
+                (assim o HTML já está carregado quando o script roda):</p>
+            <pre><code>&lt;script src="interativo.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+
+        </section>
+
+        <!-- ===================== 2. SELECIONAR E ALTERAR TEXTO ===================== -->
+        <section id="texto" class="secao">
+            <h2>Frase do dia</h2>
+            <div class="exemplo">
+                <p class="frase-do-dia" id="frase">Clique no botão para ver a frase do dia</p>
+                <button type="button" class="btn" id="btn-frase"><i class="bi bi-shuffle"></i> Nova frase</button>
+            </div>
+        </section>
+
+        <!-- ===================== 3. EVENTOS ===================== -->
+        <section id="eventos" class="secao">
+            <h2>Quantos cafés por dia?</h2>
+            <div class="exemplo contador">
+                <p>Quantos cafés você já tomou hoje?</p>
+                <div class="contador-linha">
+                    <button type="button" class="btn btn-redondo" id="btn-menos" aria-label="Diminuir">−</button>
+                    <span class="contador-numero" id="numero-cafes">0</span>
+                    <button type="button" class="btn btn-redondo" id="btn-mais" aria-label="Aumentar">+</button>
+                </div>
+                <p class="contador-aviso" id="aviso-cafes">Ainda nenhum? Corre aqui! 😄</p>
+            </div>
+
+        </section>
+
+        <!-- ===================== 4. CLASSES ===================== -->
+        <section id="classes" class="secao">
+            <h2>Mostrar e ocultar</h2>
+
+            <div class="exemplo">
+                <button type="button" class="btn btn-claro" id="btn-secreto"><i class="bi bi-eye"></i> Ver cardápio
+                    secreto</button>
+
+                <div class="cardapio-secreto escondido" id="cardapio-secreto">
+                    <h3><i class="bi bi-incognito"></i> Cardápio secreto</h3>
+                    <p>Peça no balcão com a senha <strong>"grão de ouro"</strong>:</p>
+                    <ul>
+                        <li>Affogato de doce de leite — R$ 16,00</li>
+                        <li>Espresso tônica com laranja — R$ 14,00</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================== 5. ATRIBUTOS ===================== -->
+        <section id="atributos" class="secao">
+            <h2>Troca de imagem</h2>
+
+            <div class="exemplo vitrine">
+                <img id="foto-bebida"
+                    src="https://images.unsplash.com/photo-1539970390759-3fa0ad014045?w=600&h=400&fit=crop"
+                    alt="Latte com coração desenhado na espuma">
+                <div class="vitrine-botoes">
+                    <!-- data-*: atributos personalizados que guardam informações para o JS -->
+                    <button type="button" class="btn btn-bebida ativo"
+                        data-foto="https://images.unsplash.com/photo-1539970390759-3fa0ad014045?w=600&h=400&fit=crop"
+                        data-descricao="Latte com coração desenhado na espuma">Latte</button>
+                    <button type="button" class="btn btn-bebida"
+                        data-foto="https://images.unsplash.com/photo-1531441802565-2948024f1b22?w=600&h=400&fit=crop"
+                        data-descricao="Flat white em xícara branca de cerâmica">Flat white</button>
+                    <button type="button" class="btn btn-bebida"
+                        data-foto="https://images.unsplash.com/photo-1758900450186-e829f72d25fb?w=600&h=400&fit=crop"
+                        data-descricao="Cappuccino acompanhado de biscotti">Cappuccino</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <div class="chamada-atividade">
+            <a href="#topo" class="botao">Voltar ao topo</a>
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        <p>© 2026 Cafeteria Arábica — Todos os direitos reservados</p>
+    </footer>
+
+    <a href="#topo" class="voltar-topo" aria-label="Voltar ao topo"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- JavaScript no final do body: quando ele rodar, todo o HTML acima já existe -->
+    <!-- <script src="interativo.js"></script> -->
+    <script src="js/exemplos.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
