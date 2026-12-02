@@ -17,6 +17,7 @@
 
 :root {
     --cor-branco: white;
+    --cor-texto-claro: #ffffff;
     --cor-fundo-secao: #ffffff;
     --cor-fundo-dica: #fff8e1;
     --cor-fundo-pagina: #f5efe6;
@@ -29,6 +30,13 @@
     --cor-texto: #333333;
     --cor-texto-creme: #e6d7c3;
     --cor-marrom-hover: #935f3a;
+
+    --cor-codigo-fundo-escuro: #3b2b22;
+    --cor-codigo-texto-claro: #efe6da;
+    --cor-fundo-caixa-demo: #e8d3bd;
+    --cor-fundo-tabela-par: #f3ece3;
+
+    --raio: 10px;
 
     --botao-clique-bezier: cubic-bezier(0,2.75,1,.51);
 }

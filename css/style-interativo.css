@@ -80,6 +80,10 @@
     display: none;
 }
 
+.nova {
+    font-size: 2rem;
+}
+
 .cardapio-secreto {
     margin-top: 16px;
     padding: 16px 20px;
