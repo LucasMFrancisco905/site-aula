@@ -86,3 +86,30 @@ botaoSecreto.addEventListener("click", function() {
     cardapioSecreto.classList.toggle("escondido")
     //cardapioSecreto.classList.add("nova")
 })
+
+/* Trocar Imagens */
+
+const fotoBebida = document.getElementById("foto-bebida")
+const botoesBebida = document.querySelectorAll(".btn-bebida")
+
+console.log(fotoBebida)
+console.log(botoesBebida)
+
+botoesBebida.forEach(function (botaoClicado) {
+    botaoClicado.addEventListener("click", function(){
+        console.log(botaoClicado)
+        const novaFoto = botaoClicado.getAttribute("data-foto")
+        const novaDescricao = botaoClicado.getAttribute("data-descricao")
+        console.log(novaFoto)
+        console.log(novaDescricao)
+
+        fotoBebida.setAttribute("src", novaFoto)
+        fotoBebida.setAttribute("alt", novaDescricao)
+
+        botoesBebida.forEach(function (outroBotao) {
+            outroBotao.classList.remove("ativo")
+        });
+
+        botaoClicado.classList.add("ativo")
+    })
+});
